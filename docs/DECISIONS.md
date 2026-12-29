@@ -5,7 +5,7 @@ Rules for this file are in `docs/DECISION_RULES.md`.
 
 ### D24: Build a local memory for coding agents; stop mining GitHub PRs
 **Status:** active    **Date:** 2026-12-29
-**Why:** version 1 found a real decision in 6 of 50 documents against a required 15.
+**Why:** version 1 found a real decision in 6 of 50 documents against a required 15 (see `docs/archive/v1/PHASE_0_RESULT.md`).
 **Rejected:** asking developers to write the reason when opening a PR (a chore people skip).
 **Cost:** the version 1 design is dropped.
 **Revisit when:** Phase 0, 1 or 2 fails.
