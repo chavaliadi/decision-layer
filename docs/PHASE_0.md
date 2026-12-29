@@ -11,6 +11,9 @@ under **D34**.
 - One Python **standard-library-only** sampling script and its test (`unittest`).
 - **Fixed random seed**, recorded here before labelling begins: `20261230`.
 - **Segment definition:** one user request plus everything up to the next user request.
+- **Readability rule (fixed before viewing any segment):** keep the user's request and
+  the agent's replies in full. Cut each tool output longer than 40 lines to its first 20
+  lines and last 20 lines, and say how many lines were cut.
 - **Exclusion rule:** exclude sessions about the Decision Layer project itself that
   started on or after `2026-12-29`.
 - Draw **50 segments** covering:
