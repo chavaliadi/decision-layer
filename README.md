@@ -2,8 +2,8 @@
 
 *(Working name — will change.)*
 
-A local memory for coding agents. It keeps decisions, constraints, and dead ends, ties
-them to code, and stops serving them as current when that code changes.
+A local memory for coding agents. It will keep decisions, constraints, and dead ends, tie
+them to code, and will stop serving them as current when that code changes.
 
 ## The problem
 

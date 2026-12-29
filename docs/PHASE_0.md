@@ -9,8 +9,10 @@ under **D34**.
 ## 1. Sampling Rules (D34)
 
 - One Python **standard-library-only** sampling script and its test (`unittest`).
-- **Fixed random seed**, recorded here before labelling begins: `TBD (record before sampling)`.
+- **Fixed random seed**, recorded here before labelling begins: `20261230`.
 - **Segment definition:** one user request plus everything up to the next user request.
+- **Exclusion rule:** exclude sessions about the Decision Layer project itself that
+  started on or after `2026-12-29`.
 - Draw **50 segments** covering:
   - at least **5 sessions**, and
   - at least **2 projects**,
@@ -61,8 +63,9 @@ idea. This count does **not** change the 15 of 50 gate or D33.
 
 ## 5. Record Template (keep transcript text out of git)
 
-Store raw notes and quotes **outside** this repo. Only aggregated counts and
-non-sensitive metadata may be committed.
+Store raw segments and notes in `data/phase0/`, which is gitignored. Never commit
+transcript text, secrets, personal data, or work/client code; only aggregated counts
+and non-sensitive metadata may be committed.
 
 | # | Agent | Project ID | Session ID | Label (`Y`/`N`/`A`) | Type (if `Y`) | Has file evidence? | Testable (`yes`/`no`, if `Y`) | Note (no transcript text) |
 |---|---|---|---|---|---|---|---|---|
