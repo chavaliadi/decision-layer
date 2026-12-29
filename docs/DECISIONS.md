@@ -126,3 +126,66 @@ work or client code. This is not product code.
 dependencies or LLM filtering during sampling (unnecessary and biases selection).
 **Cost:** Adds one small Phase 0 helper script and its test outside product scope.
 **Revisit when:** Phase 0 ends (leave unused or archive; do not expand into product code).
+
+### D35: Visual workbench and SaaS are the long-term direction, deferred past Phase 5
+**Status:** active    **Date:** 2026-12-30
+**Why:** A visual workbench (graph, explorer, timeline) is Phase 6 and team/SaaS hosting
+is Phase 7. Building them before the core local memory proves it helps coding agents
+would repeat the version 1 mistake of designing UI and infrastructure ahead of evidence.
+**Rejected:** Building a web UI or multi-user backend earlier (expands scope before
+Phases 0 to 5 pass). Dropping the direction entirely (loses the recorded long-term goal).
+**Cost:** No visual browser or shared team server until Phases 0 to 5 pass.
+**Revisit when:** Phase 5 passes and someone other than the owner installs and uses the
+tool from the README.
+
+### D36: Use Groq for candidate extraction from Phase 4 only, with redaction and notice
+**Status:** active    **Date:** 2026-12-30
+**Why:** Phases 0 to 3 do not call an LLM for extraction. When automatic capture starts
+in Phase 4, candidate extraction needs a hosted LLM API without large local installs on
+the owner's Mac. Using Groq from Phase 4 only keeps Phases 0 to 3 local and free of
+external API calls, while redacting secrets and telling the user before transcript text
+leaves the machine.
+**Rejected:** Running a local LLM on the Mac (violates the no large local installs
+rule). Sending unredacted transcripts or hiding outbound calls (risks leaking secrets
+and personal data). Using an LLM before Phase 4 (unnecessary before manual memories are
+proven useful).
+**Cost:** Transcript text (after secret redaction) is sent to a third-party API in Phase
+4+, introducing network, privacy, cost, and provider-availability dependence.
+**Revisit when:** Phase 4 begins (confirm exact endpoint, model, data-retention terms,
+and whether stdlib `urllib` or a new dependency is used), or if redaction proves
+insufficient.
+
+### D37: Detect staleness by content hash (Python AST for symbols, file hash otherwise)
+**Status:** active    **Date:** 2026-12-30
+**Why:** Checking whether linked code changed requires a deterministic, local check that
+does not need an LLM. For Python symbols, hashing the parsed AST node (via Python's
+standard-library `ast`) ignores unrelated edits elsewhere in the file and whitespace or
+comment noise. For other languages and whole-file evidence, hashing the file bytes
+catches any change without adding tree-sitter or other parsers. (Version 1 forbade AST
+parsing, but version 1 is archived under D24.)
+**Rejected:** Whole-file hash only for Python symbols (flags unrelated edits in the same
+file as stale). Tree-sitter or multi-language parsers now (adds external dependencies
+before Phase 3 needs them). LLM-based staleness checks (slow, costly, non-deterministic).
+**Cost:** Non-Python languages get coarser file-level staleness (more false alarms on
+unrelated edits); Python AST ignores comment-only changes, even if a comment captured
+important intent.
+**Revisit when:** Phase 3 tests or real use show too many false stale flags on
+non-Python files, or missed comment-only changes in Python files.
+
+### D38: Test whether dead ends can be re-checked in a throwaway copy; count only in Phase 0
+**Status:** active    **Date:** 2026-12-30
+**Why:** A stale content hash shows code changed, not whether an old dead end still fails.
+Re-applying the failed approach in a throwaway copy and running its test could answer
+that question directly, but only if enough real memories are testable by command. In
+Phase 0, only count how many `Y` items are testable (yes/no). If fewer than 5 of the
+`Y` items are testable, drop the idea. The 15 of 50 gate and D33 do not change. No code
+for this is written before Phase 3.
+**Rejected:** Building a replay runner before measuring whether dead ends are testable
+(wastes effort if most memories cannot be tested). Changing the 15 of 50 gate or D33
+(keeps the agreed gates unchanged). Running saved commands directly in the working tree
+without approval (unsafe).
+**Cost:** Adds one extra yes/no column during Phase 0 labelling. Risk if built later:
+running saved commands executes arbitrary code and requires the owner's explicit
+approval and isolation (throwaway copy, restricted permissions).
+**Revisit when:** Phase 0 finishes (keep only if at least 5 of the `Y` items are
+testable; otherwise drop the idea).
