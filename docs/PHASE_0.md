@@ -13,7 +13,8 @@ under **D34**.
 - **Segment definition:** one user request plus everything up to the next user request.
 - **Readability rule (fixed before viewing any segment):** keep the user's request and
   the agent's replies in full. Cut each tool output longer than 40 lines to its first 20
-  lines and last 20 lines, and say how many lines were cut.
+  lines and last 20 lines, and say how many lines were cut. Apply the same 40-line cut
+  to each string value inside a tool call before formatting it as JSON.
 - **Exclusion rule:** exclude sessions about the Decision Layer project itself that
   started on or after `2026-12-29`.
 - Draw **50 segments** covering:
